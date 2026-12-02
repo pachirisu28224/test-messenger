@@ -5,7 +5,7 @@ export default function HomeScreen() {
   return (
     <View style={styles.container}>
       <Image
-        source={require("../../assets/brand/logo.png")}
+        source={require("../../../assets/brand/logo.png")}
         style={styles.logo}
         resizeMode="contain"
       />
