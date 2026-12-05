@@ -1,3 +1,5 @@
+// 빈 화면 안내
+
 import { View, Text, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { Colors } from "@/constants/colors";
