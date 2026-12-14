@@ -1,3 +1,5 @@
+// 검색 입력창
+
 import { View, TextInput, Pressable, StyleSheet } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
