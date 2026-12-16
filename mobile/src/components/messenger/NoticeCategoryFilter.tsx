@@ -1,6 +1,8 @@
-import { ScrollView, Text, Pressable, StyleSheet } from "react-native";
+import { View, ScrollView, Text, Pressable, StyleSheet } from "react-native";
 
 import { Colors } from "@/constants/colors";
+import { Spacing, LayoutSpacing, TouchTarget } from "@/constants/spacing";
+
 import type { NoticeCategory } from "@/types/messenger";
 
 export type NoticeFilterCategory = "all" | NoticeCategory;
@@ -38,18 +40,26 @@ export default function NoticeCategoryFilter({
         return (
           <Pressable
             key={category.value}
-            style={[styles.categoryButton, isSelected && styles.selectedButton]}
+            style={styles.touchArea}
             onPress={() => onCategoryChange(category.value)}
             accessibilityRole="button"
+            accessibilityLabel={`${category.label} 공지 필터`}
             accessibilityState={{
               selected: isSelected,
             }}
           >
-            <Text
-              style={[styles.categoryText, isSelected && styles.selectedText]}
+            <View
+              style={[
+                styles.categoryButton,
+                isSelected && styles.selectedButton,
+              ]}
             >
-              {category.label}
-            </Text>
+              <Text
+                style={[styles.categoryText, isSelected && styles.selectedText]}
+              >
+                {category.label}
+              </Text>
+            </View>
           </Pressable>
         );
       })}
@@ -59,17 +69,25 @@ export default function NoticeCategoryFilter({
 
 const styles = StyleSheet.create({
   container: {
-    paddingHorizontal: 20,
-    paddingVertical: 12,
+    paddingHorizontal: LayoutSpacing.screenHorizontal,
+    paddingVertical: Spacing.sm,
     alignItems: "center",
-    gap: 8,
+    gap: LayoutSpacing.itemGap,
+  },
+
+  touchArea: {
+    minWidth: TouchTarget.minSize,
+    minHeight: TouchTarget.minSize,
+    justifyContent: "center",
   },
 
   categoryButton: {
-    paddingHorizontal: 16,
-    paddingVertical: 9,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.sm,
     borderRadius: 20,
     backgroundColor: Colors.primary[50],
+    alignItems: "center",
+    justifyContent: "center",
   },
 
   selectedButton: {

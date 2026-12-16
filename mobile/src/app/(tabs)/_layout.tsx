@@ -1,7 +1,13 @@
 import { Tabs } from "expo-router";
+
 import { Ionicons } from "@expo/vector-icons";
-import { Colors } from "@/constants/colors";
+
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import { Colors } from "@/constants/colors";
+import { Spacing, TouchTarget } from "@/constants/spacing";
+
+const TAB_BAR_HEIGHT = TouchTarget.minSize + Spacing.sm * 2;
 
 export default function TabLayout() {
   const insets = useSafeAreaInsets();
@@ -17,9 +23,16 @@ export default function TabLayout() {
         tabBarStyle: {
           backgroundColor: Colors.neutral[0],
           borderTopColor: Colors.neutral[100],
-          height: 65 + insets.bottom,
-          paddingTop: 8,
-          paddingBottom: insets.bottom + 8,
+
+          height: TAB_BAR_HEIGHT + insets.bottom,
+
+          paddingTop: Spacing.sm,
+          paddingBottom: insets.bottom + Spacing.sm,
+        },
+
+        tabBarItemStyle: {
+          minWidth: TouchTarget.minSize,
+          minHeight: TouchTarget.minSize,
         },
 
         tabBarLabelStyle: {

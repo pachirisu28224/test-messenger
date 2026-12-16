@@ -2,6 +2,7 @@
 
 import { Pressable, Text, StyleSheet } from "react-native";
 import { Colors } from "@/constants/colors";
+import { Spacing, LayoutSpacing } from "@/constants/spacing";
 
 type ButtonVariant = "primary" | "outline" | "text";
 
@@ -50,8 +51,8 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
-    paddingHorizontal: 20,
-    paddingVertical: 14,
+    paddingHorizontal: LayoutSpacing.buttonHorizontal,
+    paddingVertical: Spacing.md,
   },
   primary: {
     backgroundColor: Colors.primary[500],

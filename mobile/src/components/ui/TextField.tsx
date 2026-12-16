@@ -9,8 +9,11 @@ import {
   StyleSheet,
   type TextInputProps,
 } from "react-native";
+
 import { Ionicons } from "@expo/vector-icons";
+
 import { Colors } from "@/constants/colors";
+import { Spacing, LayoutSpacing, TouchTarget } from "@/constants/spacing";
 
 interface TextFieldProps extends TextInputProps {
   label?: string;
@@ -65,6 +68,7 @@ export default function TextField({
             disabled={!editable}
             onPress={() => setIsPasswordVisible((prev) => !prev)}
             accessibilityRole="button"
+            accessibilityState={{ disabled: !editable }}
             accessibilityLabel={
               isPasswordVisible ? "비밀번호 숨기기" : "비밀번호 표시"
             }
@@ -85,13 +89,15 @@ export default function TextField({
 
 const styles = StyleSheet.create({
   container: {
-    gap: 8,
+    gap: LayoutSpacing.itemGap,
   },
+
   label: {
     fontSize: 14,
     fontWeight: "600",
     color: Colors.neutral[600],
   },
+
   inputContainer: {
     flexDirection: "row",
     alignItems: "center",
@@ -100,26 +106,35 @@ const styles = StyleSheet.create({
     borderColor: Colors.neutral[100],
     borderRadius: 12,
     backgroundColor: Colors.neutral[0],
-    paddingHorizontal: 16,
+    paddingHorizontal: LayoutSpacing.inputHorizontal,
   },
+
   input: {
     flex: 1,
     fontSize: 16,
     color: Colors.neutral[600],
-    paddingVertical: 14,
+    paddingVertical: Spacing.md,
   },
+
   focused: {
     borderColor: Colors.primary[500],
   },
+
   error: {
     borderColor: Colors.error.main,
   },
+
   disabled: {
     backgroundColor: Colors.neutral[75],
   },
+
   iconButton: {
-    padding: 8,
+    minWidth: TouchTarget.minSize,
+    minHeight: TouchTarget.minSize,
+    alignItems: "center",
+    justifyContent: "center",
   },
+
   errorText: {
     fontSize: 12,
     color: Colors.error.main,

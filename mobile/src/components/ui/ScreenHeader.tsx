@@ -1,10 +1,14 @@
 // 공통 화면 헤더
 
 import type { ReactNode } from "react";
+
 import { View, Text, Pressable, StyleSheet } from "react-native";
+
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
+
 import { Colors } from "@/constants/colors";
+import { TouchTarget } from "@/constants/spacing";
 
 interface ScreenHeaderProps {
   title?: string;
@@ -64,22 +68,26 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: Colors.neutral[0],
   },
+
   side: {
-    width: 44,
+    width: TouchTarget.minSize,
     alignItems: "center",
     justifyContent: "center",
   },
+
   iconButton: {
-    width: 44,
-    height: 44,
+    width: TouchTarget.minSize,
+    height: TouchTarget.minSize,
     alignItems: "center",
     justifyContent: "center",
   },
+
   titleContainer: {
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
   },
+
   title: {
     fontSize: 18,
     fontWeight: "600",

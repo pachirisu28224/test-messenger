@@ -14,6 +14,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 
 import { Colors } from "@/constants/colors";
+import { Spacing, LayoutSpacing, TouchTarget } from "@/constants/spacing";
+
 import { useMessengerStore } from "@/stores/messengerStore";
 
 import ChatRoomItem from "@/components/messenger/ChatRoomItem";
@@ -143,7 +145,7 @@ export default function MessagesScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.container} edges={["top"]}>
+    <SafeAreaView style={styles.container} edges={["top", "left", "right"]}>
       {/* 상단 헤더 */}
       <View style={styles.header}>
         <Text style={styles.title}>메시지</Text>
@@ -153,6 +155,9 @@ export default function MessagesScreen() {
           onPress={handleSearchToggle}
           accessibilityRole="button"
           accessibilityLabel={isSearchOpen ? "검색 닫기" : "검색 열기"}
+          accessibilityState={{
+            expanded: isSearchOpen,
+          }}
         >
           <Ionicons
             name={isSearchOpen ? "close" : "search-outline"}
@@ -181,6 +186,10 @@ export default function MessagesScreen() {
         <Pressable
           style={[styles.tab, activeTab === "chat" && styles.activeTab]}
           onPress={() => handleTabChange("chat")}
+          accessibilityRole="tab"
+          accessibilityState={{
+            selected: activeTab === "chat",
+          }}
         >
           <Text
             style={[
@@ -195,6 +204,10 @@ export default function MessagesScreen() {
         <Pressable
           style={[styles.tab, activeTab === "notice" && styles.activeTab]}
           onPress={() => handleTabChange("notice")}
+          accessibilityRole="tab"
+          accessibilityState={{
+            selected: activeTab === "notice",
+          }}
         >
           <Text
             style={[
@@ -222,7 +235,9 @@ export default function MessagesScreen() {
               style={styles.unreadFilter}
               onPress={() => setUnreadOnly((prev) => !prev)}
               accessibilityRole="checkbox"
-              accessibilityState={{ checked: unreadOnly }}
+              accessibilityState={{
+                checked: unreadOnly,
+              }}
             >
               <Ionicons
                 name={unreadOnly ? "checkbox" : "square-outline"}
@@ -354,8 +369,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    paddingHorizontal: 20,
-    paddingVertical: 16,
+    paddingHorizontal: LayoutSpacing.headerHorizontal,
+    paddingVertical: Spacing.sm,
+    gap: LayoutSpacing.itemGap,
   },
 
   title: {
@@ -365,12 +381,15 @@ const styles = StyleSheet.create({
   },
 
   searchButton: {
-    padding: 6,
+    minWidth: TouchTarget.minSize,
+    minHeight: TouchTarget.minSize,
+    alignItems: "center",
+    justifyContent: "center",
   },
 
   searchContainer: {
-    paddingHorizontal: 20,
-    paddingBottom: 12,
+    paddingHorizontal: LayoutSpacing.screenHorizontal,
+    paddingBottom: Spacing.sm,
   },
 
   tabContainer: {
@@ -379,8 +398,11 @@ const styles = StyleSheet.create({
 
   tab: {
     flex: 1,
+    minWidth: TouchTarget.minSize,
+    minHeight: TouchTarget.minSize,
     alignItems: "center",
-    paddingVertical: 14,
+    justifyContent: "center",
+    paddingVertical: Spacing.sm,
     borderBottomWidth: 3,
     borderBottomColor: Colors.neutral[75],
   },
@@ -409,14 +431,18 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    paddingHorizontal: 20,
-    paddingBottom: 12,
+    paddingHorizontal: LayoutSpacing.screenHorizontal,
+    paddingBottom: Spacing.sm,
+    gap: LayoutSpacing.itemGap,
+    flexWrap: "wrap",
   },
 
   unreadFilter: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 8,
+    minWidth: TouchTarget.minSize,
+    minHeight: TouchTarget.minSize,
+    gap: LayoutSpacing.iconGap,
   },
 
   unreadFilterText: {
@@ -432,7 +458,10 @@ const styles = StyleSheet.create({
   resetButton: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 4,
+    justifyContent: "center",
+    minWidth: TouchTarget.minSize,
+    minHeight: TouchTarget.minSize,
+    gap: LayoutSpacing.iconGap,
   },
 
   resetButtonText: {
@@ -442,8 +471,8 @@ const styles = StyleSheet.create({
   },
 
   resultContainer: {
-    paddingHorizontal: 20,
-    paddingVertical: 12,
+    paddingHorizontal: LayoutSpacing.screenHorizontal,
+    paddingVertical: Spacing.sm,
   },
 
   resultText: {

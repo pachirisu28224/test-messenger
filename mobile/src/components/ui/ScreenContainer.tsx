@@ -10,8 +10,13 @@ import {
   type StyleProp,
   type ViewStyle,
 } from "react-native";
+
 import { SafeAreaView, type Edge } from "react-native-safe-area-context";
+
 import { Colors } from "@/constants/colors";
+import { LayoutSpacing } from "@/constants/spacing";
+
+type ScreenVariant = "default" | "auth";
 
 interface ScreenContainerProps {
   children: ReactNode;
@@ -19,6 +24,7 @@ interface ScreenContainerProps {
   padded?: boolean;
   keyboardAvoiding?: boolean;
   edges?: Edge[];
+  variant?: ScreenVariant;
   style?: StyleProp<ViewStyle>;
 }
 
@@ -28,14 +34,18 @@ export default function ScreenContainer({
   padded = true,
   keyboardAvoiding = false,
   edges = ["top", "bottom", "left", "right"],
+  variant = "default",
   style,
 }: ScreenContainerProps) {
+  const paddingStyle =
+    variant === "auth" ? styles.authPadding : styles.defaultPadding;
+
   const content = scrollable ? (
     <ScrollView
       style={styles.scrollView}
       contentContainerStyle={[
         styles.scrollContent,
-        padded && styles.padded,
+        padded && paddingStyle,
         style,
       ]}
       keyboardShouldPersistTaps="handled"
@@ -44,7 +54,7 @@ export default function ScreenContainer({
       {children}
     </ScrollView>
   ) : (
-    <View style={[styles.content, padded && styles.padded, style]}>
+    <View style={[styles.content, padded && paddingStyle, style]}>
       {children}
     </View>
   );
@@ -70,15 +80,23 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.neutral[0],
   },
+
   content: {
     flex: 1,
   },
-  padded: {
-    paddingHorizontal: 24,
+
+  defaultPadding: {
+    paddingHorizontal: LayoutSpacing.screenHorizontal,
   },
+
+  authPadding: {
+    paddingHorizontal: LayoutSpacing.authHorizontal,
+  },
+
   scrollView: {
     flex: 1,
   },
+
   scrollContent: {
     flexGrow: 1,
   },

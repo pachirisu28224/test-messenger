@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { View, Text, StyleSheet, Alert } from "react-native";
+
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter, Redirect } from "expo-router";
 
@@ -10,6 +11,8 @@ import SelectionCard from "@/components/ui/SelectionCard";
 import Button from "@/components/ui/Button";
 
 import { Colors } from "@/constants/colors";
+import { Spacing, LayoutSpacing } from "@/constants/spacing";
+
 import { useAuthStore } from "@/stores/authStore";
 import type { OnboardingRole } from "@/types/auth";
 
@@ -66,7 +69,7 @@ export default function SelectRoleScreen() {
   }
 
   return (
-    <ScreenContainer scrollable>
+    <ScreenContainer variant="auth" scrollable>
       <ScreenHeader />
 
       <View style={styles.progressContainer}>
@@ -98,24 +101,28 @@ export default function SelectRoleScreen() {
 
 const styles = StyleSheet.create({
   progressContainer: {
-    paddingTop: 16,
+    paddingTop: Spacing.md,
   },
+
   content: {
     flex: 1,
-    paddingTop: 40,
+    paddingTop: Spacing.xxl,
   },
+
   title: {
     fontSize: 24,
     fontWeight: "700",
     lineHeight: 34,
     color: Colors.neutral[600],
   },
+
   optionsContainer: {
-    marginTop: 32,
-    gap: 16,
+    marginTop: LayoutSpacing.sectionGap,
+    gap: LayoutSpacing.itemGap,
   },
+
   buttonContainer: {
-    paddingTop: 32,
-    paddingBottom: 24,
+    paddingTop: LayoutSpacing.sectionGap,
+    paddingBottom: Spacing.lg,
   },
 });

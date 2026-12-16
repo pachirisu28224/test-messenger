@@ -8,6 +8,7 @@ import ChildSelector from "@/components/ui/ChildSelector";
 import AcademySelector from "@/components/ui/AcademySelector";
 
 import { Colors } from "@/constants/colors";
+import { Spacing, LayoutSpacing } from "@/constants/spacing";
 
 import { useAuthStore } from "@/stores/authStore";
 
@@ -56,15 +57,16 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    paddingHorizontal: 20,
-    paddingVertical: 12,
+    paddingHorizontal: LayoutSpacing.headerHorizontal,
+    paddingVertical: Spacing.sm,
+    gap: LayoutSpacing.itemGap,
   },
 
   selectorRow: {
     flexDirection: "row",
     alignItems: "center",
-    paddingHorizontal: 20,
-    paddingBottom: 16,
-    gap: 8,
+    paddingHorizontal: LayoutSpacing.headerHorizontal,
+    paddingBottom: Spacing.md,
+    gap: LayoutSpacing.itemGap,
   },
 });
