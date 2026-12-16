@@ -1,5 +1,7 @@
 // 사용자 역할
-export type UserRole = "admin" | "teacher" | "student" | "parent";
+import type { UserRole } from "./user";
+
+export type { UserRole } from "./user";
 
 // 채팅 참여자
 export interface Participant {
