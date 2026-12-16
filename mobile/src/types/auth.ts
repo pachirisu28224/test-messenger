@@ -1,6 +1,7 @@
-export type OnboardingRole = "parent" | "teacher" | "admin";
+import type { OnboardingRole } from "./user";
 
-// 임시 로그인 사용자 정보
+export type { OnboardingRole } from "./user";
+
 export interface AuthUser {
   id: string;
   name: string | null;
@@ -9,20 +10,27 @@ export interface AuthUser {
   onboardingRole: OnboardingRole | null;
 }
 
-// 로그인 입력 정보
 export interface LoginInput {
   email: string;
   password: string;
 }
 
-// 회원가입 임시 정보
 export interface SignUpDraft {
   name: string;
   email: string;
   phone: string;
 }
 
-// 회원가입 완료에 필요한 정보
 export interface SignUpInput extends SignUpDraft {
   onboardingRole: OnboardingRole;
 }
+
+// 인증 처리 결과
+export type AuthResult =
+  | {
+      success: true;
+    }
+  | {
+      success: false;
+      message: string;
+    };

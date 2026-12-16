@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { View, Text, StyleSheet } from "react-native";
+import { View, Text, StyleSheet, Alert } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter, Redirect } from "expo-router";
 
@@ -55,10 +55,14 @@ export default function SelectRoleScreen() {
     if (!selectedRole || !signUpDraft) return;
 
     // Mock 회원가입 완료
-    signUp({
+    const result = signUp({
       ...signUpDraft,
       onboardingRole: selectedRole,
     });
+
+    if (!result.success) {
+      Alert.alert("회원가입 실패", result.message);
+    }
   }
 
   return (

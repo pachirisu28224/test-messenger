@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { View, Text, Pressable, StyleSheet } from "react-native";
+import { View, Text, Pressable, StyleSheet, Alert } from "react-native";
+
 import { useRouter } from "expo-router";
 
 import ScreenContainer from "@/components/ui/ScreenContainer";
@@ -41,10 +42,14 @@ export default function LoginScreen() {
     if (!isValid) return;
 
     // Mock 로그인
-    login({
-      email: email.trim(),
+    const result = login({
+      email,
       password,
     });
+
+    if (!result.success) {
+      Alert.alert("로그인 실패", result.message);
+    }
 
     setPassword("");
   }
