@@ -15,6 +15,7 @@ import { Ionicons } from "@expo/vector-icons";
 import type { ComponentProps, ComponentRef } from "react";
 
 import { Colors } from "@/constants/colors";
+import { Spacing, LayoutSpacing, TouchTarget } from "@/constants/spacing";
 
 type IconName = ComponentProps<typeof Ionicons>["name"];
 
@@ -113,8 +114,8 @@ export default function SelectionDropdown({
     });
   }
 
-  const horizontalMargin = 16;
-  const dropdownGap = 6;
+  const horizontalMargin = LayoutSpacing.screenHorizontal;
+  const dropdownGap = Spacing.sm;
 
   const menuWidth = Math.min(
     Math.max(
@@ -139,12 +140,13 @@ export default function SelectionDropdown({
 
   const menuTop = anchorY + (anchor?.height ?? 0) + dropdownGap;
 
-  const menuMaxHeight = Math.max(0, Math.min(280, screenHeight - menuTop - 24));
+  const menuMaxHeight = Math.max(
+    0,
+    Math.min(280, screenHeight - menuTop - Spacing.lg),
+  );
 
   return (
     <View
-      ref={triggerRef}
-      collapsable={false}
       style={[
         styles.wrapper,
         variant === "academy" && styles.academyWrapper,
@@ -152,13 +154,9 @@ export default function SelectionDropdown({
         variant === "role" && styles.roleWrapper,
       ]}
     >
-      {/* 선택 버튼 */}
+      {/* 선택 버튼의 실제 터치 영역 */}
       <Pressable
-        style={[
-          styles.trigger,
-          isRole && styles.roleTrigger,
-          visible && styles.activeTrigger,
-        ]}
+        style={styles.touchArea}
         disabled={isDisabled}
         onPress={openDropdown}
         accessibilityRole="button"
@@ -168,28 +166,39 @@ export default function SelectionDropdown({
           expanded: visible,
         }}
       >
-        <Ionicons name={icon} size={18} color={Colors.primary[500]} />
-
-        <Text
+        {/* 화면에 표시되는 선택 버튼 */}
+        <View
+          ref={triggerRef}
+          collapsable={false}
           style={[
-            styles.triggerText,
-            variant === "academy" && styles.academyTriggerText,
-            isRole && styles.roleTriggerText,
-            placeholder && styles.placeholder,
+            styles.trigger,
+            isRole && styles.roleTrigger,
+            visible && styles.activeTrigger,
           ]}
-          numberOfLines={1}
-          ellipsizeMode="tail"
         >
-          {label}
-        </Text>
+          <Ionicons name={icon} size={18} color={Colors.primary[500]} />
 
-        {!isDisabled && (
-          <Ionicons
-            name={visible ? "chevron-up" : "chevron-down"}
-            size={15}
-            color={isRole ? Colors.primary[500] : Colors.neutral[300]}
-          />
-        )}
+          <Text
+            style={[
+              styles.triggerText,
+              variant === "academy" && styles.academyTriggerText,
+              isRole && styles.roleTriggerText,
+              placeholder && styles.placeholder,
+            ]}
+            numberOfLines={1}
+            ellipsizeMode="tail"
+          >
+            {label}
+          </Text>
+
+          {!isDisabled && (
+            <Ionicons
+              name={visible ? "chevron-up" : "chevron-down"}
+              size={15}
+              color={isRole ? Colors.primary[500] : Colors.neutral[300]}
+            />
+          )}
+        </View>
       </Pressable>
 
       {/* Overlay Dropdown */}
@@ -314,6 +323,12 @@ const styles = StyleSheet.create({
     alignSelf: "center",
   },
 
+  touchArea: {
+    minWidth: TouchTarget.minSize,
+    minHeight: TouchTarget.minSize,
+    justifyContent: "center",
+  },
+
   trigger: {
     flexDirection: "row",
     alignItems: "center",
@@ -321,16 +336,15 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.neutral[100],
     borderRadius: 10,
-    paddingHorizontal: 12,
-    minHeight: 46,
-    gap: 6,
+    paddingHorizontal: Spacing.sm,
+    minHeight: TouchTarget.minSize,
+    gap: LayoutSpacing.iconGap,
   },
 
   roleTrigger: {
     minHeight: 38,
     backgroundColor: Colors.primary[50],
     borderColor: Colors.primary[50],
-    paddingHorizontal: 12,
   },
 
   activeTrigger: {
@@ -398,18 +412,18 @@ const styles = StyleSheet.create({
   },
 
   list: {
-    padding: 5,
-    gap: 2,
+    padding: LayoutSpacing.dropdownPadding,
+    gap: LayoutSpacing.dropdownItemGap,
   },
 
   item: {
     flexDirection: "row",
     alignItems: "center",
-    minHeight: 44,
-    paddingHorizontal: 10,
-    paddingVertical: 12,
+    minHeight: TouchTarget.minSize,
+    paddingHorizontal: Spacing.sm,
+    paddingVertical: Spacing.sm,
     borderRadius: 8,
-    gap: 8,
+    gap: LayoutSpacing.iconGap,
   },
 
   selectedItem: {
@@ -418,7 +432,7 @@ const styles = StyleSheet.create({
 
   itemContent: {
     flex: 1,
-    gap: 4,
+    gap: LayoutSpacing.textGap,
   },
 
   itemLabel: {

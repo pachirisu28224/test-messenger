@@ -1,7 +1,10 @@
+// 공통 선택 카드
+
 import { Text, Pressable, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
 import { Colors } from "@/constants/colors";
+import { Spacing, LayoutSpacing } from "@/constants/spacing";
 
 interface SelectionCardProps {
   title: string;
@@ -45,23 +48,26 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     minHeight: 76,
-    paddingHorizontal: 20,
-    gap: 16,
+    paddingHorizontal: LayoutSpacing.cardPadding,
+    gap: Spacing.md,
     borderWidth: 1,
     borderColor: Colors.neutral[75],
     borderRadius: 16,
     backgroundColor: Colors.neutral[50],
   },
+
   selectedContainer: {
     borderColor: Colors.primary[500],
     backgroundColor: Colors.primary[50],
   },
+
   title: {
     flex: 1,
     fontSize: 17,
     fontWeight: "600",
     color: Colors.neutral[400],
   },
+
   selectedTitle: {
     color: Colors.primary[500],
   },

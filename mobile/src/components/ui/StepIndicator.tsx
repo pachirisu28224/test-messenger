@@ -1,7 +1,9 @@
 // Step Indicator Bar
 
 import { View, StyleSheet } from "react-native";
+
 import { Colors } from "@/constants/colors";
+import { Spacing } from "@/constants/spacing";
 
 interface StepIndicatorProps {
   currentStep: number;
@@ -40,16 +42,19 @@ export default function StepIndicator({
 const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
-    gap: 6,
+    gap: Spacing.sm,
   },
+
   segment: {
     flex: 1,
     height: 5,
     borderRadius: 999,
   },
+
   active: {
     backgroundColor: Colors.primary[500],
   },
+
   inactive: {
     backgroundColor: Colors.neutral[75],
   },

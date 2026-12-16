@@ -2,7 +2,9 @@
 
 import { View, Text, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+
 import { Colors } from "@/constants/colors";
+import { Spacing, LayoutSpacing } from "@/constants/spacing";
 
 interface EmptyStateProps {
   icon?: keyof typeof Ionicons.glyphMap;
@@ -31,9 +33,9 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    paddingHorizontal: 24,
-    paddingVertical: 48,
-    gap: 12,
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: LayoutSpacing.emptyStateVertical,
+    gap: LayoutSpacing.itemGap,
   },
 
   title: {

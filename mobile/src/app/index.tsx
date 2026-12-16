@@ -5,6 +5,8 @@ import ScreenContainer from "@/components/ui/ScreenContainer";
 import BrandLogo from "@/components/ui/BrandLogo";
 import Button from "@/components/ui/Button";
 
+import { Spacing } from "@/constants/spacing";
+
 export default function WelcomeScreen() {
   const router = useRouter();
 
@@ -17,7 +19,7 @@ export default function WelcomeScreen() {
   }
 
   return (
-    <ScreenContainer>
+    <ScreenContainer variant="auth">
       <View style={styles.logoContainer}>
         <BrandLogo width={220} height={80} />
       </View>
@@ -37,8 +39,9 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
+
   buttonContainer: {
-    gap: 12,
-    paddingBottom: 24,
+    gap: Spacing.sm,
+    paddingBottom: Spacing.lg,
   },
 });

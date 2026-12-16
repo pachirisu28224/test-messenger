@@ -1,4 +1,5 @@
 import { useState } from "react";
+
 import { View, Text, Pressable, StyleSheet, Alert } from "react-native";
 
 import { useRouter } from "expo-router";
@@ -9,6 +10,8 @@ import TextField from "@/components/ui/TextField";
 import Button from "@/components/ui/Button";
 
 import { Colors } from "@/constants/colors";
+import { Spacing, LayoutSpacing, TouchTarget } from "@/constants/spacing";
+
 import { useAuthStore } from "@/stores/authStore";
 
 export default function LoginScreen() {
@@ -59,46 +62,54 @@ export default function LoginScreen() {
   }
 
   return (
-    <ScreenContainer scrollable keyboardAvoiding>
+    <ScreenContainer variant="auth" scrollable keyboardAvoiding>
       <ScreenHeader title="로그인" />
 
       <View style={styles.form}>
-        <TextField
-          label="이메일"
-          placeholder="이메일을 입력해 주세요."
-          value={email}
-          onChangeText={(text) => {
-            setEmail(text);
-            setEmailError("");
-          }}
-          keyboardType="email-address"
-          autoCapitalize="none"
-          autoCorrect={false}
-          error={emailError}
-        />
+        {/* 입력창 영역 */}
+        <View style={styles.inputGroup}>
+          <TextField
+            label="이메일"
+            placeholder="이메일을 입력해 주세요."
+            value={email}
+            onChangeText={(text) => {
+              setEmail(text);
+              setEmailError("");
+            }}
+            keyboardType="email-address"
+            autoCapitalize="none"
+            autoCorrect={false}
+            error={emailError}
+          />
 
-        <TextField
-          label="비밀번호"
-          placeholder="비밀번호를 입력해 주세요."
-          value={password}
-          onChangeText={(text) => {
-            setPassword(text);
-            setPasswordError("");
-          }}
-          isPassword
-          autoCapitalize="none"
-          autoCorrect={false}
-          error={passwordError}
-        />
-
-        <View style={styles.loginButtonContainer}>
-          <Button title="로그인" onPress={handleLogin} />
+          <TextField
+            label="비밀번호"
+            placeholder="비밀번호를 입력해 주세요."
+            value={password}
+            onChangeText={(text) => {
+              setPassword(text);
+              setPasswordError("");
+            }}
+            isPassword
+            autoCapitalize="none"
+            autoCorrect={false}
+            error={passwordError}
+          />
         </View>
 
+        {/* 로그인 버튼 */}
+        <Button title="로그인" onPress={handleLogin} />
+
+        {/* 회원가입 안내 */}
         <View style={styles.signUpContainer}>
           <Text style={styles.signUpText}>아직 계정이 없으신가요?</Text>
 
-          <Pressable onPress={handleSignUp} accessibilityRole="button">
+          <Pressable
+            style={styles.signUpButton}
+            onPress={handleSignUp}
+            accessibilityRole="button"
+            accessibilityLabel="회원가입"
+          >
             <Text style={styles.signUpLink}>회원가입</Text>
           </Pressable>
         </View>
@@ -109,23 +120,35 @@ export default function LoginScreen() {
 
 const styles = StyleSheet.create({
   form: {
-    paddingTop: 40,
-    paddingBottom: 24,
-    gap: 28,
+    paddingTop: Spacing.xxl,
+    paddingBottom: Spacing.lg,
+    gap: LayoutSpacing.sectionGap,
   },
-  loginButtonContainer: {
-    marginTop: 8,
+
+  inputGroup: {
+    gap: LayoutSpacing.inputGap,
   },
+
   signUpContainer: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 8,
+    flexWrap: "wrap",
+    gap: LayoutSpacing.itemGap,
   },
+
+  signUpButton: {
+    minWidth: TouchTarget.minSize,
+    minHeight: TouchTarget.minSize,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
   signUpText: {
     fontSize: 14,
     color: Colors.neutral[300],
   },
+
   signUpLink: {
     fontSize: 14,
     fontWeight: "600",

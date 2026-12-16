@@ -7,6 +7,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import ServiceContextHeader from "@/components/ui/ServiceContextHeader";
 
 import { Colors } from "@/constants/colors";
+import { Spacing, LayoutSpacing } from "@/constants/spacing";
 
 import { useAuthStore } from "@/stores/authStore";
 import { useAcademyStore } from "@/stores/academyStore";
@@ -75,10 +76,14 @@ export default function HomeScreen() {
         {/* 역할별 홈 콘텐츠 */}
         {hasContext ? (
           <View style={styles.card}>
-            <Text style={styles.cardTitle}>{contentTitle}</Text>
+            {/* 카드 제목 및 학원 정보 */}
+            <View style={styles.cardHeader}>
+              <Text style={styles.cardTitle}>{contentTitle}</Text>
 
-            <Text style={styles.cardDescription}>{activeAcademy?.name}</Text>
+              <Text style={styles.cardDescription}>{activeAcademy?.name}</Text>
+            </View>
 
+            {/* 홈 콘텐츠 영역 */}
             <View style={styles.placeholder}>
               <Ionicons
                 name="grid-outline"
@@ -130,12 +135,12 @@ const styles = StyleSheet.create({
   },
 
   content: {
-    padding: 20,
-    gap: 24,
+    padding: LayoutSpacing.screenHorizontal,
+    gap: LayoutSpacing.sectionGap,
   },
 
   greeting: {
-    paddingVertical: 8,
+    paddingVertical: Spacing.sm,
   },
 
   greetingTitle: {
@@ -146,7 +151,7 @@ const styles = StyleSheet.create({
   },
 
   greetingDescription: {
-    marginTop: 8,
+    marginTop: LayoutSpacing.itemGap,
     fontSize: 14,
     color: Colors.neutral[300],
   },
@@ -156,8 +161,12 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 1,
     borderColor: Colors.neutral[100],
-    padding: 20,
-    gap: 8,
+    padding: LayoutSpacing.cardPadding,
+    gap: LayoutSpacing.sectionGap,
+  },
+
+  cardHeader: {
+    gap: LayoutSpacing.itemGap,
   },
 
   cardTitle: {
@@ -172,13 +181,12 @@ const styles = StyleSheet.create({
   },
 
   placeholder: {
-    marginTop: 12,
     minHeight: 120,
     backgroundColor: Colors.primary[50],
     borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
-    gap: 10,
+    gap: LayoutSpacing.iconGap,
   },
 
   placeholderText: {
@@ -191,10 +199,10 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 1,
     borderColor: Colors.neutral[100],
-    paddingHorizontal: 24,
-    paddingVertical: 36,
+    paddingHorizontal: LayoutSpacing.cardPadding,
+    paddingVertical: Spacing.xl,
     alignItems: "center",
-    gap: 12,
+    gap: LayoutSpacing.itemGap,
   },
 
   emptyIcon: {
@@ -204,7 +212,6 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.primary[50],
     alignItems: "center",
     justifyContent: "center",
-    marginBottom: 4,
   },
 
   emptyTitle: {

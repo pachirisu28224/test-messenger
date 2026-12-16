@@ -1,6 +1,10 @@
 import { View, Text, Pressable, StyleSheet } from "react-native";
+
 import { Ionicons } from "@expo/vector-icons";
+
 import { Colors } from "@/constants/colors";
+import { Spacing, LayoutSpacing, TouchTarget } from "@/constants/spacing";
+
 import type { ChatRoom } from "@/types/messenger";
 
 interface ChatRoomItemProps {
@@ -30,8 +34,23 @@ function formatTime(value: string): string {
 }
 
 export default function ChatRoomItem({ room, onPress }: ChatRoomItemProps) {
+  const formattedTime = formatTime(room.lastMessageAt);
+
   return (
-    <Pressable style={styles.container} onPress={onPress}>
+    <Pressable
+      style={styles.container}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={[
+        room.name,
+        room.lastMessage,
+        formattedTime,
+        room.unreadCount > 0
+          ? `읽지 않은 메시지 ${room.unreadCount}개`
+          : "읽지 않은 메시지 없음",
+      ].join(", ")}
+      accessibilityHint="채팅방으로 이동"
+    >
       {/* 프로필 아이콘 */}
       <View style={styles.avatar}>
         <Ionicons
@@ -54,7 +73,7 @@ export default function ChatRoomItem({ room, onPress }: ChatRoomItemProps) {
 
       {/* 최근 메시지 시간 및 읽지 않은 메시지 수 */}
       <View style={styles.metadata}>
-        <Text style={styles.time}>{formatTime(room.lastMessageAt)}</Text>
+        <Text style={styles.time}>{formattedTime}</Text>
 
         {room.unreadCount > 0 && (
           <View style={styles.unreadBadge}>
@@ -72,9 +91,11 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
     alignItems: "center",
-    paddingHorizontal: 20,
-    paddingVertical: 16,
-    gap: 12,
+    minWidth: TouchTarget.minSize,
+    minHeight: TouchTarget.minSize,
+    paddingHorizontal: LayoutSpacing.screenHorizontal,
+    paddingVertical: Spacing.md,
+    gap: LayoutSpacing.itemGap,
     backgroundColor: Colors.neutral[0],
     borderBottomWidth: 1,
     borderBottomColor: Colors.neutral[75],
@@ -87,11 +108,13 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.primary[50],
     justifyContent: "center",
     alignItems: "center",
+    flexShrink: 0,
   },
 
   content: {
     flex: 1,
-    gap: 6,
+    minWidth: 0,
+    gap: LayoutSpacing.textGap,
   },
 
   name: {
@@ -107,7 +130,8 @@ const styles = StyleSheet.create({
 
   metadata: {
     alignItems: "flex-end",
-    gap: 8,
+    gap: LayoutSpacing.itemGap,
+    flexShrink: 0,
   },
 
   time: {
@@ -117,8 +141,8 @@ const styles = StyleSheet.create({
 
   unreadBadge: {
     minWidth: 20,
-    height: 20,
-    paddingHorizontal: 5,
+    minHeight: 20,
+    paddingHorizontal: Spacing.xs,
     borderRadius: 10,
     backgroundColor: Colors.primary[500],
     justifyContent: "center",

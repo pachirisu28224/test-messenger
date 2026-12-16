@@ -1,5 +1,6 @@
 import { useState, useCallback } from "react";
 import { View, Text, StyleSheet, BackHandler, Keyboard } from "react-native";
+
 import { useRouter, useFocusEffect } from "expo-router";
 
 import ScreenContainer from "@/components/ui/ScreenContainer";
@@ -9,6 +10,8 @@ import TextField from "@/components/ui/TextField";
 import Button from "@/components/ui/Button";
 
 import { Colors } from "@/constants/colors";
+import { Spacing, LayoutSpacing } from "@/constants/spacing";
+
 import { useAuthStore } from "@/stores/authStore";
 
 interface SignUpForm {
@@ -239,7 +242,7 @@ export default function SignUpScreen() {
   }
 
   return (
-    <ScreenContainer scrollable keyboardAvoiding>
+    <ScreenContainer variant="auth" scrollable keyboardAvoiding>
       <ScreenHeader onBack={handleBack} />
 
       <View style={styles.progressContainer}>
@@ -261,26 +264,31 @@ export default function SignUpScreen() {
 
 const styles = StyleSheet.create({
   progressContainer: {
-    paddingTop: 16,
+    paddingTop: Spacing.md,
   },
+
   content: {
     flex: 1,
-    paddingTop: 40,
+    paddingTop: Spacing.xxl,
   },
+
   title: {
     fontSize: 24,
     fontWeight: "700",
     lineHeight: 34,
     color: Colors.neutral[600],
   },
+
   inputContainer: {
-    marginTop: 24,
+    marginTop: LayoutSpacing.sectionGap,
   },
+
   passwordContainer: {
-    gap: 28,
+    gap: LayoutSpacing.inputGap,
   },
+
   buttonContainer: {
-    paddingTop: 32,
-    paddingBottom: 24,
+    paddingTop: LayoutSpacing.sectionGap,
+    paddingBottom: Spacing.lg,
   },
 });

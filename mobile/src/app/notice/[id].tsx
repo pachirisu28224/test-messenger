@@ -7,6 +7,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 
 import { Colors } from "@/constants/colors";
+import { Spacing, LayoutSpacing, TouchTarget } from "@/constants/spacing";
+
 import { useMessengerStore } from "@/stores/messengerStore";
 
 import type { NoticeCategory } from "@/types/messenger";
@@ -56,11 +58,18 @@ export default function NoticeDetailScreen() {
     <SafeAreaView style={styles.container}>
       {/* 상단 헤더 */}
       <View style={styles.header}>
-        <Pressable style={styles.backButton} onPress={() => router.back()}>
+        <Pressable
+          style={styles.backButton}
+          onPress={() => router.back()}
+          accessibilityRole="button"
+          accessibilityLabel="뒤로가기"
+        >
           <Ionicons name="chevron-back" size={26} color={Colors.neutral[600]} />
         </Pressable>
 
-        <Text style={styles.headerTitle}>공지사항</Text>
+        <Text style={styles.headerTitle} accessibilityRole="header">
+          공지사항
+        </Text>
       </View>
 
       {notice ? (
@@ -89,7 +98,9 @@ export default function NoticeDetailScreen() {
             </View>
 
             {/* 제목 */}
-            <Text style={styles.title}>{notice.title}</Text>
+            <Text style={styles.title} accessibilityRole="header">
+              {notice.title}
+            </Text>
 
             {/* 작성자 및 작성 날짜 */}
             <View style={styles.metadata}>
@@ -128,18 +139,23 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: "row",
     alignItems: "center",
-    paddingHorizontal: 12,
-    paddingVertical: 12,
+    paddingHorizontal: LayoutSpacing.headerHorizontal,
+    paddingVertical: Spacing.sm,
     borderBottomWidth: 1,
     borderBottomColor: Colors.neutral[75],
-    gap: 8,
+    gap: LayoutSpacing.itemGap,
   },
 
   backButton: {
-    padding: 8,
+    minWidth: TouchTarget.minSize,
+    minHeight: TouchTarget.minSize,
+    justifyContent: "center",
+    alignItems: "center",
+    flexShrink: 0,
   },
 
   headerTitle: {
+    flex: 1,
     fontSize: 18,
     fontWeight: "600",
     color: Colors.neutral[600],
@@ -154,9 +170,9 @@ const styles = StyleSheet.create({
   },
 
   noticeHeader: {
-    paddingHorizontal: 24,
-    paddingVertical: 24,
-    gap: 16,
+    paddingHorizontal: LayoutSpacing.screenHorizontal,
+    paddingVertical: Spacing.lg,
+    gap: Spacing.md,
     borderBottomWidth: 1,
     borderBottomColor: Colors.neutral[75],
   },
@@ -164,13 +180,14 @@ const styles = StyleSheet.create({
   badgeRow: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 10,
+    flexWrap: "wrap",
+    gap: LayoutSpacing.itemGap,
   },
 
   categoryBadge: {
     backgroundColor: Colors.primary[100],
-    paddingHorizontal: 12,
-    paddingVertical: 6,
+    paddingHorizontal: Spacing.sm,
+    paddingVertical: Spacing.xs,
     borderRadius: 6,
   },
 
@@ -183,7 +200,7 @@ const styles = StyleSheet.create({
   importantBadge: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 4,
+    gap: LayoutSpacing.iconGap,
   },
 
   importantText: {
@@ -204,7 +221,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
     flexWrap: "wrap",
-    gap: 8,
+    gap: LayoutSpacing.itemGap,
   },
 
   author: {
@@ -218,8 +235,8 @@ const styles = StyleSheet.create({
   },
 
   contentContainer: {
-    paddingHorizontal: 24,
-    paddingVertical: 28,
+    paddingHorizontal: LayoutSpacing.screenHorizontal,
+    paddingVertical: LayoutSpacing.sectionGap,
   },
 
   content: {
@@ -232,11 +249,14 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    gap: 16,
+    paddingHorizontal: LayoutSpacing.screenHorizontal,
+    paddingVertical: LayoutSpacing.emptyStateVertical,
+    gap: LayoutSpacing.itemGap,
   },
 
   emptyText: {
     fontSize: 16,
     color: Colors.neutral[300],
+    textAlign: "center",
   },
 });

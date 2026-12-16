@@ -1,6 +1,10 @@
 import { View, Text, StyleSheet } from "react-native";
+
 import { Ionicons } from "@expo/vector-icons";
+
 import { Colors } from "@/constants/colors";
+import { Spacing, LayoutSpacing } from "@/constants/spacing";
+
 import type { Message } from "@/types/messenger";
 
 interface MessageBubbleProps {
@@ -56,8 +60,8 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
     alignItems: "flex-start",
-    gap: 8,
-    marginBottom: 16,
+    gap: LayoutSpacing.itemGap,
+    marginBottom: Spacing.md,
   },
 
   myContainer: {
@@ -71,11 +75,14 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.primary[50],
     justifyContent: "center",
     alignItems: "center",
+    flexShrink: 0,
   },
 
   content: {
     maxWidth: "85%",
-    gap: 6,
+    minWidth: 0,
+    flexShrink: 1,
+    gap: LayoutSpacing.textGap,
   },
 
   myContent: {
@@ -90,7 +97,7 @@ const styles = StyleSheet.create({
   messageRow: {
     flexDirection: "row",
     alignItems: "flex-end",
-    gap: 6,
+    gap: LayoutSpacing.itemGap,
   },
 
   myMessageRow: {
@@ -99,9 +106,10 @@ const styles = StyleSheet.create({
 
   bubble: {
     flexShrink: 1,
+    minWidth: 0,
     backgroundColor: Colors.neutral[75],
-    paddingHorizontal: 14,
-    paddingVertical: 12,
+    paddingHorizontal: LayoutSpacing.messageBubbleHorizontal,
+    paddingVertical: LayoutSpacing.messageBubbleVertical,
     borderRadius: 12,
   },
 
@@ -122,5 +130,6 @@ const styles = StyleSheet.create({
   time: {
     fontSize: 10,
     color: Colors.neutral[300],
+    flexShrink: 0,
   },
 });

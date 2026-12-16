@@ -16,6 +16,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 
 import { Colors } from "@/constants/colors";
+import { Spacing, LayoutSpacing, TouchTarget } from "@/constants/spacing";
+
 import { currentUser } from "@/mocks/messenger";
 import { useMessengerStore } from "@/stores/messengerStore";
 
@@ -72,12 +74,23 @@ export default function ChatRoomScreen() {
   if (!room) {
     return (
       <SafeAreaView style={styles.container}>
-        <Pressable style={styles.backButton} onPress={() => router.back()}>
-          <Ionicons name="chevron-back" size={26} color={Colors.neutral[600]} />
-        </Pressable>
+        <View style={styles.header}>
+          <Pressable
+            style={styles.backButton}
+            onPress={() => router.back()}
+            accessibilityRole="button"
+            accessibilityLabel="뒤로가기"
+          >
+            <Ionicons
+              name="chevron-back"
+              size={26}
+              color={Colors.neutral[600]}
+            />
+          </Pressable>
+        </View>
 
         <View style={styles.emptyContainer}>
-          <Text>채팅방을 찾을 수 없습니다.</Text>
+          <Text style={styles.emptyText}>채팅방을 찾을 수 없습니다.</Text>
         </View>
       </SafeAreaView>
     );
@@ -87,12 +100,19 @@ export default function ChatRoomScreen() {
     <SafeAreaView style={styles.container}>
       {/* 상단 헤더 */}
       <View style={styles.header}>
-        <Pressable style={styles.backButton} onPress={() => router.back()}>
+        <Pressable
+          style={styles.backButton}
+          onPress={() => router.back()}
+          accessibilityRole="button"
+          accessibilityLabel="뒤로가기"
+        >
           <Ionicons name="chevron-back" size={26} color={Colors.neutral[600]} />
         </Pressable>
 
         <View style={styles.headerContent}>
-          <Text style={styles.title}>{room.name}</Text>
+          <Text style={styles.title} numberOfLines={1}>
+            {room.name}
+          </Text>
 
           <Text style={styles.participantCount}>
             참여자 {room.participants.length}명
@@ -181,20 +201,25 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: "row",
     alignItems: "center",
-    paddingHorizontal: 12,
-    paddingVertical: 12,
+    paddingHorizontal: LayoutSpacing.headerHorizontal,
+    paddingVertical: Spacing.sm,
     borderBottomWidth: 1,
     borderBottomColor: Colors.neutral[75],
-    gap: 8,
+    gap: LayoutSpacing.itemGap,
   },
 
   backButton: {
-    padding: 8,
+    minWidth: TouchTarget.minSize,
+    minHeight: TouchTarget.minSize,
+    alignItems: "center",
+    justifyContent: "center",
+    flexShrink: 0,
   },
 
   headerContent: {
     flex: 1,
-    gap: 4,
+    minWidth: 0,
+    gap: LayoutSpacing.textGap,
   },
 
   title: {
@@ -217,26 +242,26 @@ const styles = StyleSheet.create({
   },
 
   messageList: {
-    paddingHorizontal: 16,
-    paddingVertical: 20,
+    paddingHorizontal: LayoutSpacing.screenHorizontal,
+    paddingVertical: Spacing.md,
   },
 
   dateContainer: {
     alignItems: "center",
-    marginBottom: 24,
+    marginBottom: LayoutSpacing.sectionGap,
   },
 
   dateText: {
     fontSize: 12,
     color: Colors.neutral[300],
     backgroundColor: Colors.neutral[75],
-    paddingHorizontal: 12,
-    paddingVertical: 6,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.sm,
     borderRadius: 12,
   },
 
   emptyContainer: {
-    padding: 24,
+    padding: Spacing.lg,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -244,5 +269,6 @@ const styles = StyleSheet.create({
   emptyText: {
     fontSize: 14,
     color: Colors.neutral[300],
+    textAlign: "center",
   },
 });

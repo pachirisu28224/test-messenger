@@ -3,7 +3,9 @@
 import { View, TextInput, Pressable, StyleSheet } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
+
 import { Colors } from "@/constants/colors";
+import { Spacing, LayoutSpacing, TouchTarget } from "@/constants/spacing";
 
 interface SearchBarProps {
   value: string;
@@ -42,6 +44,7 @@ export default function SearchBar({
         <Pressable
           style={styles.clearButton}
           onPress={() => onChangeText("")}
+          accessibilityRole="button"
           accessibilityLabel="검색어 지우기"
         >
           <Ionicons name="close-circle" size={20} color={Colors.neutral[200]} />
@@ -59,19 +62,23 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.neutral[75],
     borderRadius: 12,
-    paddingHorizontal: 14,
-    minHeight: 48,
-    gap: 10,
+    paddingLeft: LayoutSpacing.inputHorizontal,
+    paddingRight: Spacing.sm,
+    minHeight: TouchTarget.minSize + 2,
+    gap: LayoutSpacing.iconGap,
   },
 
   input: {
     flex: 1,
     fontSize: 15,
     color: Colors.neutral[600],
-    paddingVertical: 12,
+    paddingVertical: Spacing.sm,
   },
 
   clearButton: {
-    padding: 4,
+    minWidth: TouchTarget.minSize,
+    minHeight: TouchTarget.minSize,
+    alignItems: "center",
+    justifyContent: "center",
   },
 });
